@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#12141a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235c82fa'/%3E%3Crect x='12' y='18' width='40' height='28' rx='4' fill='white'/%3E%3Crect x='20' y='18' width='6' height='17' rx='1.5' fill='%2312141a'/%3E%3Crect x='30' y='18' width='6' height='17' rx='1.5' fill='%2312141a'/%3E%3Crect x='40' y='18' width='6' height='17' rx='1.5' fill='%2312141a'/%3E%3C/svg%3E">
+<title>PX-860 Studio</title>
+<style>
+  :root {
+    --bg-top: #12141c;
+    --bg-bottom: #191c26;
+    --card-bg: rgba(255, 255, 255, 0.055);
+    --card-border: rgba(255, 255, 255, 0.10);
+    --sub-bg: rgba(0, 0, 0, 0.26);
+    --sub-border: rgba(255, 255, 255, 0.08);
+    --text: #f3f5f9;
+    --muted: #98a2b3;
+    --accent: #5c82fa;
+    --accent-soft: #4566e0;
+    --emerald: #33d499;
+    --amber: #fab83d;
+    --rose: #f2616b;
+    --cyan: #4dd0e1;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: linear-gradient(145deg, var(--bg-top), var(--bg-bottom)) fixed;
+  }
+
+  .app {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .spacer { flex: 1 1 auto; }
+
+  .divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+    margin: 12px 0;
+  }
+
+  /* Branding */
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+    display: grid;
+    place-items: center;
+    box-shadow: 0 4px 12px rgba(92, 130, 250, 0.35);
+    flex-shrink: 0;
+  }
+  .brand-title { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
+  .brand-sub { font-size: 11px; color: var(--muted); }
+
+  /* Section header */
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Badges & Pills */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--card-border);
+    background: rgba(255, 255, 255, 0.06);
+    white-space: nowrap;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--rose);
+    box-shadow: 0 0 8px rgba(242, 97, 107, 0.8);
+  }
+  .pill.connected {
+    background: rgba(51, 212, 153, 0.14);
+    border-color: rgba(51, 212, 153, 0.38);
+    color: #b7f7de;
+  }
+  .pill.connected .dot {
+    background: var(--emerald);
+    box-shadow: 0 0 8px rgba(51, 212, 153, 0.9);
+  }
+  .pill.disconnected {
+    background: rgba(242, 97, 107, 0.14);
+    border-color: rgba(242, 97, 107, 0.35);
+    color: #ffc2c6;
+  }
+  .model-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: #b8caff;
+    background: rgba(92, 130, 250, 0.18);
+    border: 1px solid rgba(92, 130, 250, 0.45);
+    padding: 4px 8px;
+    border-radius: 999px;
+  }
+  .value-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Controls */
+  button, select, input[type="text"] {
+    font: inherit;
+    color: var(--text);
+  }
+  .btn {
+    border: 1px solid var(--card-border);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 8px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    min-height: 36px;
+    transition: transform 0.06s ease, background 0.12s ease, border-color 0.12s ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+    border-color: rgba(255, 255, 255, 0.25);
+    color: #fff;
+  }
+  .btn-amber {
+    background: rgba(250, 184, 61, 0.16);
+    border-color: rgba(250, 184, 61, 0.45);
+    color: #ffe09e;
+  }
+  .btn-danger {
+    background: rgba(242, 97, 107, 0.15);
+    border-color: rgba(242, 97, 107, 0.4);
+    color: #ffb8bd;
+  }
+  .btn-sm { padding: 5px 10px; font-size: 12px; min-height: 30px; }
+
+  .field-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  select, input[type="text"] {
+    background: rgba(0, 0, 0, 0.34);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 13px;
+    min-height: 36px;
+    outline: none;
+  }
+  select:focus, input[type="text"]:focus {
+    border-color: var(--accent);
+  }
+
+  /* Segmented control */
+  .segmented {
+    display: inline-flex;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 9px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .segmented button {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .segmented button.active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(92, 130, 250, 0.4);
+  }
+
+  /* Warning banner */
+  .banner {
+    display: none;
+    background: rgba(250, 184, 61, 0.14);
+    border: 1px solid rgba(250, 184, 61, 0.45);
+    color: #ffe3a8;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .banner.show { display: block; }
+
+  /* Tone Grid */
+  .tone-category-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 12px 0 8px;
+  }
+  .tone-category-title:first-of-type { margin-top: 2px; }
+  .tone-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    gap: 9px;
+  }
+  .tone-tile {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 12px;
+    border-radius: 11px;
+    background: var(--sub-bg);
+    border: 1px solid var(--sub-border);
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    min-height: 48px;
+    transition: transform 0.06s ease, border-color 0.12s ease, background 0.12s ease;
+  }
+  .tone-tile:active { transform: scale(0.97); }
+  .tone-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    background: rgba(0, 0, 0, 0.35);
+    padding: 3px 6px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .tone-name {
+    font-size: 13.5px;
+    font-weight: 500;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tone-check { display: none; font-size: 14px; font-weight: 700; }
+  .tone-tile.active {
+    background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+    border-color: rgba(255, 255, 255, 0.45);
+    box-shadow: 0 4px 14px rgba(92, 130, 250, 0.38);
+  }
+  .tone-tile.active .tone-num {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+  }
+  .tone-tile.active .tone-name { font-weight: 700; color: #fff; }
+  .tone-tile.active .tone-check { display: inline; }
+
+  /* Effects Grid */
+  .effects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .effect-card {
+    background: var(--sub-bg);
+    border: 1px solid var(--sub-border);
+    border-radius: 11px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .effect-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .effect-title { font-size: 13.5px; font-weight: 600; }
+  .effect-card select { width: 100%; }
+
+  /* Sliders */
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+  }
+  .slider-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* Switch */
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .switch-track {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    transition: background 0.15s ease;
+    cursor: pointer;
+  }
+  .switch-track::before {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    left: 3px;
+    top: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform 0.15s ease;
+  }
+  .switch input:checked + .switch-track { background: var(--accent); }
+  .switch input:checked + .switch-track::before { transform: translateX(20px); }
+
+  /* Sustain pedal pad */
+  .pedal-pad {
+    min-width: 190px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--sub-border);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+    touch-action: none;
+  }
+  .pedal-pad .pdot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+  }
+  .pedal-pad.down {
+    background: rgba(250, 184, 61, 0.18);
+    border-color: rgba(250, 184, 61, 0.65);
+    color: var(--amber);
+    box-shadow: 0 0 18px rgba(250, 184, 61, 0.25);
+  }
+  .pedal-pad.down .pdot {
+    background: var(--amber);
+    box-shadow: 0 0 10px rgba(250, 184, 61, 0.95);
+  }
+
+  .exp-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--amber);
+    background: rgba(250, 184, 61, 0.16);
+    padding: 2px 6px;
+    border-radius: 999px;
+    margin-left: 6px;
+  }
+
+  /* Debug Console */
+  details > summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  details > summary::-webkit-details-marker { display: none; }
+  .console-well {
+    margin-top: 12px;
+    background: rgba(0, 0, 0, 0.48);
+    border: 1px solid var(--sub-border);
+    border-radius: 10px;
+    padding: 10px;
+    height: 170px;
+    overflow-y: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+  .log-tx { color: var(--emerald); }
+  .log-rx { color: var(--cyan); }
+  .error-text { color: var(--rose); font-size: 12px; margin-top: 6px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="midiBanner" class="banner"></div>
+
+  <!-- 1. Header & Connection Card -->
+  <section class="card">
+    <div class="row">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="4" width="20" height="16" rx="2.5" fill="white"/>
+            <rect x="6" y="4" width="3" height="10" rx="0.8" fill="#12141c"/>
+            <rect x="10.5" y="4" width="3" height="10" rx="0.8" fill="#12141c"/>
+            <rect x="15" y="4" width="3" height="10" rx="0.8" fill="#12141c"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">PX-860 Studio</div>
+          <div class="brand-sub">Casio Privia Web MIDI Controller</div>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div id="statusPill" class="pill disconnected">
+        <span class="dot"></span>
+        <span id="statusText">Disconnected</span>
+      </div>
+      <span id="modelBadge" class="model-badge hidden">PX-860</span>
+      <button id="panicBtn" class="btn btn-amber">Silence Layer / Panic</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="row">
+      <div class="row" style="gap: 8px;">
+        <span class="field-label">MIDI Out</span>
+        <select id="destSelect" aria-label="MIDI Output Port"></select>
+      </div>
+      <button id="connectBtn" class="btn btn-primary">Connect MIDI</button>
+      <button id="refreshBtn" class="btn">Refresh</button>
+      <button id="syncBtn" class="btn" title="Request model ID from PX-860 via IPR">Sync</button>
+
+      <div class="spacer"></div>
+
+      <div class="row" style="gap: 8px;">
+        <span class="field-label">Tone Index</span>
+        <div class="segmented" role="group" aria-label="Tone Index">
+          <button id="idxZeroBtn" type="button">0-based</button>
+          <button id="idxOneBtn" type="button" class="active">1-based</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Presets Card -->
+  <section class="card">
+    <div class="row">
+      <span class="section-label" style="margin-right: 4px;">Presets</span>
+      <select id="presetSelect" aria-label="Select preset" style="min-width: 190px; max-width: 280px;"></select>
+      <div class="spacer"></div>
+      <button id="savePresetBtn" class="btn btn-primary">Save Preset</button>
+      <button id="deletePresetBtn" class="btn btn-danger" disabled>Delete</button>
+    </div>
+  </section>
+
+  <!-- 3. Tone Selector Card -->
+  <section class="card">
+    <div class="section-head">
+      <span class="section-label">Tone Selector — Part A01</span>
+      <div class="spacer"></div>
+      <span id="activeToneBadge" class="value-badge">01 · Concert Piano</span>
+    </div>
+    <div id="toneContainer"></div>
+  </section>
+
+  <!-- 4. Effects & Volume Card -->
+  <section class="card">
+    <div class="section-head">
+      <span class="section-label">Effects &amp; Volume</span>
+    </div>
+    <div class="effects-grid">
+      <div class="effect-card">
+        <div class="effect-head">
+          <span class="effect-title">Reverb</span>
+          <span id="reverbSendBadge" class="value-badge">40</span>
+        </div>
+        <select id="reverbTypeSelect" aria-label="Reverb Type"></select>
+        <input id="reverbSendSlider" type="range" min="0" max="127" value="40">
+        <div class="slider-meta"><span>Send</span><span>0–127</span></div>
+      </div>
+
+      <div class="effect-card">
+        <div class="effect-head">
+          <span class="effect-title">Chorus</span>
+          <span id="chorusSendBadge" class="value-badge">0</span>
+        </div>
+        <select id="chorusTypeSelect" aria-label="Chorus Type"></select>
+        <input id="chorusSendSlider" type="range" min="0" max="127" value="0">
+        <div class="slider-meta"><span>Send</span><span>0–127</span></div>
+      </div>
+
+      <div class="effect-card">
+        <div class="effect-head">
+          <span class="effect-title">Brilliance</span>
+          <span id="brillianceBadge" class="value-badge">0</span>
+        </div>
+        <input id="brillianceSlider" type="range" min="-12" max="12" step="1" value="0">
+        <div class="slider-meta">
+          <span>Mellow</span>
+          <button id="brillianceResetBtn" class="btn btn-sm">Reset to 0</button>
+          <span>Bright</span>
+        </div>
+      </div>
+
+      <div class="effect-card">
+        <div class="effect-head">
+          <span class="effect-title">Part A01 Volume</span>
+          <span id="volumeBadge" class="value-badge">100</span>
+        </div>
+        <input id="volumeSlider" type="range" min="0" max="127" value="100">
+        <div class="slider-meta"><span>0</span><span>Default: 100</span><span>127</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Software Sustain Card -->
+  <section class="card">
+    <div class="row" style="gap: 14px;">
+      <label class="switch" aria-label="Enable Software Sustain Mode">
+        <input id="sustainToggle" type="checkbox">
+        <span class="switch-track"></span>
+      </label>
+      <div style="min-width: 220px; flex: 1;">
+        <div style="font-size: 13.5px; font-weight: 600;">
+          Software Sustain Mode<span class="exp-tag">EXPERIMENTAL</span>
+        </div>
+        <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">
+          Hold the pedal pad below or press Spacebar / USB foot switch as your damper pedal.
+        </div>
+      </div>
+      <button id="pedalPad" type="button" class="pedal-pad">
+        <span class="pdot"></span>
+        <span id="pedalPadText">PEDAL UP</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 6. Raw SysEx Console -->
+  <section class="card">
+    <details id="debugDetails">
+      <summary>
+        <span class="section-label">Raw SysEx Console</span>
+        <span id="logCountBadge" class="value-badge">0 msgs</span>
+      </summary>
+      <div id="consoleWell" class="console-well"></div>
+      <div class="row" style="margin-top: 10px;">
+        <input id="rawHexInput" type="text" placeholder="F0 44 17 01 7F 01 ... F7" style="flex: 1; min-width: 200px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;">
+        <button id="sendRawBtn" class="btn btn-primary">Send</button>
+        <button id="clearLogBtn" class="btn">Clear</button>
+      </div>
+      <div id="rawHexError" class="error-text hidden"></div>
+    </details>
+  </section>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  // ---------------------------------------------------------------------------
+  // Casio PX-860 Protocol (verified against PDF Sec. 15, 19, 22.1, 25.8, 25.9)
+  // ---------------------------------------------------------------------------
+  const CAT = { SYSTEM: 0x00, SETUP: 0x01, PATCH: 0x02, TONE: 0x03 };
+  const PRM = {
+    SYSTEM_MODEL: 0x0000,
+    CHORUS_CANCEL: 0x0050,
+    CHORUS_TYPE: 0x0051,
+    REVERB_CANCEL: 0x0080,
+    REVERB_TYPE: 0x0081,
+    BRILLIANCE_TYPE: 0x00A0,
+    MASTER_BRILLIANCE: 0x00AE,
+    PART_ENABLE: 0x00E0,
+    PART_TONE_NUM: 0x00E1,
+    PART_VOLUME: 0x00E5,
+    PART_CHORUS_SEND: 0x00E8,
+    PART_REVERB_SEND: 0x00E9,
+  };
+  const MAN_CASIO = 0x44, MOD_MSB = 0x17, MOD_LSB = 0x01, DEV_BROADCAST = 0x7F;
+  const ACT_IPR = 0x00, ACT_IPS = 0x01;
+  const MAX_SYSEX_LEN = 48;
+
+  const pack7Bit = (v) => [v & 0x7F, (v >> 7) & 0x7F];
+  const partBlock = (n) => [n & 0x3F, 0x00, 0x00];
+
+  function buildIPS(paramID, data, { category = CAT.PATCH, block = [0, 0, 0], mem = 0, pset = 0, index = 0, length = 0 } = {}) {
+    const [psetL, psetM] = pack7Bit(pset);
+    const [prmL, prmM] = pack7Bit(paramID);
+    const pkt = [
+      0xF0, MAN_CASIO, MOD_MSB, MOD_LSB, DEV_BROADCAST, ACT_IPS,
+      category, mem, psetL, psetM,
+      block[0], block[1], block[2],
+      prmL, prmM, index, length,
+      ...data, 0xF7
+    ];
+    if (pkt.length > MAX_SYSEX_LEN) throw new Error(`SysEx exceeds ${MAX_SYSEX_LEN} bytes`);
+    return pkt;
+  }
+
+  function buildIPR(paramID, { category = CAT.PATCH, block = [0, 0, 0], mem = 0, pset = 0, index = 0, length = 0 } = {}) {
+    const [psetL, psetM] = pack7Bit(pset);
+    const [prmL, prmM] = pack7Bit(paramID);
+    return [
+      0xF0, MAN_CASIO, MOD_MSB, MOD_LSB, DEV_BROADCAST, ACT_IPR,
+      category, mem, psetL, psetM,
+      block[0], block[1], block[2],
+      prmL, prmM, index, length, 0xF7
+    ];
+  }
+
+  function parseIPS(bytes) {
+    if (bytes.length < 18 || bytes[0] !== 0xF0 || bytes[bytes.length - 1] !== 0xF7) return null;
+    if (bytes[1] !== MAN_CASIO || bytes[2] !== MOD_MSB || bytes[3] !== MOD_LSB) return null;
+    if ((bytes[4] & 0x80) !== 0 || bytes[5] !== ACT_IPS) return null;
+    return {
+      category: bytes[6],
+      blockLSB: bytes[10],
+      paramID: bytes[13] | (bytes[14] << 7),
+      data: Array.from(bytes.slice(17, bytes.length - 1)),
+    };
+  }
+
+  const msg = {
+    toneSelect: (id, part = 0, zeroBased = false) => {
+      const wire = zeroBased ? id : Math.max(0, id - 1);
+      return buildIPS(PRM.PART_TONE_NUM, pack7Bit(wire), { block: partBlock(part) });
+    },
+    reverbType: (val) => buildIPS(PRM.REVERB_TYPE, [val & 0x7F]),
+    reverbSend: (val, part = 0) => buildIPS(PRM.PART_REVERB_SEND, [val & 0x7F], { block: partBlock(part) }),
+    chorusType: (val) => buildIPS(PRM.CHORUS_TYPE, [val & 0x7F]),
+    chorusSend: (val, part = 0) => buildIPS(PRM.PART_CHORUS_SEND, [val & 0x7F], { block: partBlock(part) }),
+    brilliance: (val) => {
+      const clamped = Math.max(-12, Math.min(12, Math.round(val)));
+      return buildIPS(PRM.MASTER_BRILLIANCE, [clamped + 12]);
+    },
+    partVolume: (val, part = 0) => buildIPS(PRM.PART_VOLUME, [val & 0x7F], { block: partBlock(part) }),
+    partEnable: (on, part = 0) => buildIPS(PRM.PART_ENABLE, [on ? 1 : 0], { block: partBlock(part) }),
+    requestModel: () => buildIPR(PRM.SYSTEM_MODEL, { category: CAT.SYSTEM }),
+    requestPartVolume: (part = 0) => buildIPR(PRM.PART_VOLUME, { block: partBlock(part) }),
+  };
+
+  // Catalogs (exact verified PX-860 lists)
+  const CATEGORIES = [
+    { key: "grand", title: "Grand Pianos" },
+    { key: "ep", title: "Electric Pianos & Keys" },
+    { key: "ensemble", title: "Organs & Ensemble" },
+  ];
+
+  const TONES = [
+    { id: 1, name: "Concert Piano", cat: "grand" },
+    { id: 2, name: "Modern Piano", cat: "grand" },
+    { id: 3, name: "Classic Piano", cat: "grand" },
+    { id: 4, name: "Mellow Piano", cat: "grand" },
+    { id: 5, name: "Bright Piano", cat: "grand" },
+    { id: 6, name: "Elec. Piano 1", cat: "ep" },
+    { id: 7, name: "Elec. Piano 2", cat: "ep" },
+    { id: 8, name: "FM E.Piano", cat: "ep" },
+    { id: 9, name: "60's E.Piano", cat: "ep" },
+    { id: 10, name: "Harpsichord", cat: "ep" },
+    { id: 11, name: "Vibraphone", cat: "ep" },
+    { id: 12, name: "Strings 1", cat: "ensemble" },
+    { id: 13, name: "Strings 2", cat: "ensemble" },
+    { id: 14, name: "Pipe Organ", cat: "ensemble" },
+    { id: 15, name: "Jazz Organ", cat: "ensemble" },
+    { id: 16, name: "Elec. Organ 1", cat: "ensemble" },
+    { id: 17, name: "Elec. Organ 2", cat: "ensemble" },
+    { id: 18, name: "Bass (Lower)", cat: "ensemble" },
+  ];
+
+  const REVERB_TYPES = [
+    [0x00, "Room 1"], [0x01, "Room 2"], [0x02, "Room 3"],
+    [0x03, "Hall 1"], [0x04, "Hall 2"], [0x05, "Plate 1"],
+    [0x06, "Delay"], [0x07, "Panning Delay"], [0x08, "Plate 2"],
+    [0x09, "Plate 3"], [0x0A, "Large Room 1"], [0x0B, "Large Room 2"],
+    [0x0C, "Stadium 1"], [0x0D, "Stadium 2"], [0x0E, "Long Delay"],
+    [0x0F, "Long Panning Delay"], [0x12, "Dutch Church"],
+    [0x13, "Standard Hall"], [0x17, "Berlin Hall"], [0x18, "French Cathedral"],
+  ];
+
+  const CHORUS_TYPES = [
+    [0x00, "Chorus 1"], [0x01, "Chorus 2"], [0x02, "Chorus 3"], [0x03, "Chorus 4"],
+    [0x04, "Feedback Chorus"], [0x05, "Flanger 1"], [0x06, "Short Delay"], [0x07, "Short Delay FB"],
+    [0x08, "Soft Chorus"], [0x09, "Bright Chorus"], [0x0A, "Deep Chorus"], [0x0B, "Flanger 2"],
+    [0x0C, "Flanger 3"], [0x0D, "Flanger 4"], [0x0E, "Short Delay Mod"], [0x0F, "Short Delay Mod FB"],
+  ];
+
+  const formatHex = (arr) => Array.from(arr, (b) => b.toString(16).toUpperCase().padStart(2, "0")).join(" ");
+  function parseSysExHex(text) {
+    const cleaned = text.replace(/[\s,]+/g, "");
+    if (cleaned.length < 4 || cleaned.length % 2 !== 0 || !/^[0-9a-fA-F]+$/.test(cleaned)) return null;
+    const out = [];
+    for (let i = 0; i < cleaned.length; i += 2) out.push(parseInt(cleaned.slice(i, i + 2), 16));
+    if (out[0] !== 0xF0 || out[out.length - 1] !== 0xF7) return null;
+    return out;
+  }
+
+  // ---------------------------------------------------------------------------
+  // State & Presets (localStorage)
+  // ---------------------------------------------------------------------------
+  const STORAGE_KEY = "px860_studio_presets_v1";
+  const DEFAULT_PRESETS = [
+    { name: "Concert Hall Solo", state: { toneID: 1, reverbType: 0x13, reverbSend: 52, chorusType: 0x02, chorusSend: 0, brilliance: 0, zeroBased: false } },
+    { name: "Warm Mellow E.Piano", state: { toneID: 6, reverbType: 0x04, reverbSend: 44, chorusType: 0x08, chorusSend: 36, brilliance: -2, zeroBased: false } },
+    { name: "Bright Stage Piano", state: { toneID: 5, reverbType: 0x17, reverbSend: 34, chorusType: 0x02, chorusSend: 0, brilliance: 4, zeroBased: false } },
+  ];
+
+  const state = {
+    toneID: 1,
+    reverbType: 0x13,
+    reverbSend: 40,
+    chorusType: 0x02,
+    chorusSend: 0,
+    brilliance: 0,
+    volume: 100,
+    zeroBased: false, // false = "1-based" mode (sends id - 1)
+    rememberedVolume: 100,
+    awaitingVolume: false,
+    mutingVolume: false,
+    sustainEnabled: false,
+    pedalDown: false,
+    sustainedNotes: new Set(),
+  };
+
+  let midiAccess = null;
+  let selectedOut = null;
+  let selectedIn = null;
+  let logs = [];
+  let presets = loadPresets();
+
+  function loadPresets() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length) return parsed;
+      }
+    } catch (_) {}
+    return DEFAULT_PRESETS.map((p) => ({ ...p, state: { ...p.state } }));
+  }
+
+  function persistPresets() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(presets)); } catch (_) {}
+  }
+
+  // ---------------------------------------------------------------------------
+  // DOM helpers
+  // ---------------------------------------------------------------------------
+  const $ = (id) => document.getElementById(id);
+
+  function addLog(dir, bytesOrText) {
+    const text = typeof bytesOrText === "string"
+      ? bytesOrText
+      : `${dir === "tx" ? "TX" : "RX"}: ${formatHex(bytesOrText)}`;
+    logs.push({ dir, text });
+    if (logs.length > 400) logs.shift();
+    const well = $("consoleWell");
+    const line = document.createElement("div");
+    line.className = dir === "tx" ? "log-tx" : "log-rx";
+    line.textContent = text;
+    well.appendChild(line);
+    while (well.childNodes.length > 400) well.removeChild(well.firstChild);
+    well.scrollTop = well.scrollHeight;
+    $("logCountBadge").textContent = `${logs.length} msgs`;
+  }
+
+  function showBanner(text) {
+    const b = $("midiBanner");
+    b.textContent = text;
+    b.classList.toggle("show", Boolean(text));
+  }
+
+  // ---------------------------------------------------------------------------
+  // Web MIDI Transport
+  // ---------------------------------------------------------------------------
+  async function connectMIDI() {
+    if (!navigator.requestMIDIAccess) {
+      showBanner("Web MIDI is not available here. Open this page in Chrome on Android over HTTPS or localhost (not file://).");
+      return;
+    }
+    try {
+      showBanner("");
+      midiAccess = await navigator.requestMIDIAccess({ sysex: true });
+      midiAccess.onstatechange = refreshPorts;
+      refreshPorts();
+    } catch (err) {
+      showBanner(`Could not access MIDI/SysEx: ${err.message || err}. Chrome requires HTTPS or localhost for SysEx.`);
+    }
+  }
+
+  function refreshPorts() {
+    if (!midiAccess) return;
+    const outs = Array.from(midiAccess.outputs.values());
+    const ins = Array.from(midiAccess.inputs.values());
+    const destSelect = $("destSelect");
+    const prevOutId = selectedOut?.id;
+    destSelect.innerHTML = "";
+
+    if (!outs.length) {
+      const opt = document.createElement("option");
+      opt.value = "";
+      opt.textContent = "No MIDI Output";
+      destSelect.appendChild(opt);
+      selectedOut = null;
+    } else {
+      outs.forEach((o) => {
+        const opt = document.createElement("option");
+        opt.value = o.id;
+        opt.textContent = o.name || o.id;
+        destSelect.appendChild(opt);
+      });
+      selectedOut = outs.find((o) => o.id === prevOutId)
+        || outs.find((o) => (o.name || "").toUpperCase().includes("CASIO"))
+        || outs[0];
+      destSelect.value = selectedOut.id;
+    }
+
+    if (selectedIn) selectedIn.onmidimessage = null;
+    selectedIn = ins.find((i) => (i.name || "").toUpperCase().includes("CASIO")) || ins[0] || null;
+    if (selectedIn) selectedIn.onmidimessage = onMIDIMessage;
+
+    updateConnectionUI();
+  }
+
+  function updateConnectionUI() {
+    const pill = $("statusPill");
+    const txt = $("statusText");
+    if (selectedOut) {
+      pill.className = "pill connected";
+      txt.textContent = selectedOut.name || "Connected";
+    } else {
+      pill.className = "pill disconnected";
+      txt.textContent = "Disconnected";
+    }
+  }
+
+  function sendBytes(bytes) {
+    if (!selectedOut) return false;
+    try {
+      selectedOut.send(bytes);
+      addLog("tx", bytes);
+      return true;
+    } catch (err) {
+      addLog("tx", `TX error: ${err.message || err}`);
+      return false;
+    }
+  }
+
+  function onMIDIMessage(event) {
+    const bytes = Array.from(event.data || []);
+    if (!bytes.length) return;
+    addLog("rx", bytes);
+    if (bytes[0] === 0xF0) {
+      const parsed = parseIPS(bytes);
+      if (parsed) handleIPS(parsed);
+      return;
+    }
+    if (state.sustainEnabled) routeChannelBytes(bytes);
+  }
+
+  function handleIPS(m) {
+    if (m.paramID === PRM.SYSTEM_MODEL && m.data.length) {
+      $("modelBadge").classList.toggle("hidden", m.data[0] !== 3);
+      return;
+    }
+    if (m.paramID === PRM.PART_VOLUME && m.blockLSB === 0 && m.data.length) {
+      if (state.awaitingVolume) {
+        state.awaitingVolume = false;
+        state.rememberedVolume = m.data[0];
+        state.mutingVolume = false;
+      } else if (!state.mutingVolume) {
+        state.rememberedVolume = m.data[0];
+      }
+    }
+  }
+
+  // Velocity-prefix-safe (B0 58 xx), multi-message, running-status parser
+  function routeChannelBytes(bytes) {
+    let i = 0;
+    let running = 0;
+    while (i < bytes.length) {
+      const b = bytes[i];
+      if (b >= 0xF8) { i++; continue; }
+      if (b >= 0xF0) break;
+      let status;
+      if (b & 0x80) { status = b; running = b; i++; }
+      else if (running) { status = running; }
+      else { i++; continue; }
+
+      const hi = status & 0xF0;
+      const len = (hi === 0xC0 || hi === 0xD0) ? 1 : 2;
+      if (i + len > bytes.length) break;
+      const d1 = bytes[i] & 0x7F;
+      const d2 = len === 2 ? (bytes[i + 1] & 0x7F) : 0;
+      i += len;
+
+      if (hi !== 0x90 && hi !== 0x80) continue; // skip CC including B0 58 xx
+      if (hi === 0x90 && d2 > 0) {
+        if (state.pedalDown) state.sustainedNotes.add(d1);
+        sendBytes([0x90, d1, d2]);
+      } else {
+        if (state.pedalDown && state.sustainedNotes.has(d1)) continue;
+        sendBytes([0x80, d1, 0x00]);
+      }
+    }
+  }
+
+  function setSoftwareSustain(enabled) {
+    state.sustainEnabled = enabled;
+    if (enabled) {
+      state.awaitingVolume = true;
+      sendBytes(msg.requestPartVolume(0));
+      state.mutingVolume = true;
+      sendBytes(msg.partVolume(0, 0));
+      const vol = state.rememberedVolume ?? 100;
+      sendBytes(msg.partEnable(true, 16));
+      sendBytes(msg.toneSelect(state.toneID, 16, state.zeroBased));
+      sendBytes(msg.partVolume(vol, 16));
+    } else {
+      state.mutingVolume = false;
+      state.awaitingVolume = false;
+      const vol = state.rememberedVolume ?? 100;
+      sendBytes(msg.partVolume(vol, 0));
+      state.sustainedNotes.clear();
+      setPedal(false);
+    }
+  }
+
+  function setPedal(down) {
+    state.pedalDown = down;
+    const pad = $("pedalPad");
+    pad.classList.toggle("down", down);
+    $("pedalPadText").textContent = down ? "PEDAL DOWN" : "PEDAL UP";
+    if (state.sustainEnabled) {
+      if (down) {
+        state.sustainedNotes.clear();
+      } else {
+        for (const n of Array.from(state.sustainedNotes).sort((a, b) => a - b)) {
+          sendBytes([0x80, n & 0x7F, 0x00]);
+        }
+        state.sustainedNotes.clear();
+      }
+    }
+    sendBytes([0xB0, 64, down ? 0x7F : 0x00]);
+  }
+
+  function silenceStrayParts() {
+    sendBytes([0xB0, 0x78, 0x00]); // All Sound Off
+    sendBytes([0xB0, 0x7B, 0x00]); // All Notes Off
+    sendBytes(msg.partEnable(false, 1)); // A02 Layer off
+    sendBytes(msg.partEnable(false, 2)); // A03 Split off
+    sendBytes(msg.partEnable(true, 0));  // A01 Main on
+    sendBytes(msg.partVolume(state.rememberedVolume ?? 100, 0));
+  }
+
+  function sendCurrentTone() {
+    sendBytes(msg.toneSelect(state.toneID, 0, state.zeroBased));
+    if (state.sustainEnabled) {
+      sendBytes(msg.toneSelect(state.toneID, 16, state.zeroBased));
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // UI Rendering
+  // ---------------------------------------------------------------------------
+  function renderTones() {
+    const container = $("toneContainer");
+    container.innerHTML = "";
+    for (const c of CATEGORIES) {
+      const title = document.createElement("div");
+      title.className = "tone-category-title";
+      title.textContent = c.title;
+      container.appendChild(title);
+
+      const grid = document.createElement("div");
+      grid.className = "tone-grid";
+      for (const t of TONES.filter((x) => x.cat === c.key)) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tone-tile" + (t.id === state.toneID ? " active" : "");
+        btn.innerHTML = `<span class="tone-num">${String(t.id).padStart(2, "0")}</span><span class="tone-name">${t.name}</span><span class="tone-check">✓</span>`;
+        btn.addEventListener("click", () => {
+          state.toneID = t.id;
+          syncStateUI();
+          sendCurrentTone();
+        });
+        grid.appendChild(btn);
+      }
+      container.appendChild(grid);
+    }
+  }
+
+  function populateSelect(el, items) {
+    el.innerHTML = "";
+    for (const [val, label] of items) {
+      const opt = document.createElement("option");
+      opt.value = String(val);
+      opt.textContent = label;
+      el.appendChild(opt);
+    }
+  }
+
+  function renderPresets() {
+    const sel = $("presetSelect");
+    const prev = sel.value;
+    sel.innerHTML = `<option value="">Choose a preset…</option>`;
+    presets.forEach((p, idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      opt.textContent = p.name;
+      sel.appendChild(opt);
+    });
+    if (prev !== "" && presets[Number(prev)]) sel.value = prev;
+    $("deletePresetBtn").disabled = sel.value === "";
+  }
+
+  function syncStateUI() {
+    const active = TONES.find((t) => t.id === state.toneID);
+    $("activeToneBadge").textContent = active ? `${String(active.id).padStart(2, "0")} · ${active.name}` : "—";
+    document.querySelectorAll(".tone-tile").forEach((el) => {
+      const num = Number(el.querySelector(".tone-num").textContent);
+      el.classList.toggle("active", num === state.toneID);
+    });
+    $("reverbTypeSelect").value = String(state.reverbType);
+    $("reverbSendSlider").value = String(state.reverbSend);
+    $("reverbSendBadge").textContent = String(state.reverbSend);
+    $("chorusTypeSelect").value = String(state.chorusType);
+    $("chorusSendSlider").value = String(state.chorusSend);
+    $("chorusSendBadge").textContent = String(state.chorusSend);
+    $("brillianceSlider").value = String(state.brilliance);
+    $("brillianceBadge").textContent = `${state.brilliance > 0 ? "+" : ""}${state.brilliance}`;
+    $("volumeSlider").value = String(state.volume);
+    $("volumeBadge").textContent = String(state.volume);
+    $("idxZeroBtn").classList.toggle("active", state.zeroBased);
+    $("idxOneBtn").classList.toggle("active", !state.zeroBased);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Event Wiring
+  // ---------------------------------------------------------------------------
+  populateSelect($("reverbTypeSelect"), REVERB_TYPES);
+  populateSelect($("chorusTypeSelect"), CHORUS_TYPES);
+  renderTones();
+  renderPresets();
+  syncStateUI();
+
+  $("connectBtn").addEventListener("click", connectMIDI);
+  $("refreshBtn").addEventListener("click", () => midiAccess ? refreshPorts() : connectMIDI());
+  $("syncBtn").addEventListener("click", () => sendBytes(msg.requestModel()));
+  $("panicBtn").addEventListener("click", silenceStrayParts);
+
+  $("destSelect").addEventListener("change", (e) => {
+    if (!midiAccess) return;
+    selectedOut = Array.from(midiAccess.outputs.values()).find((o) => o.id === e.target.value) || null;
+    updateConnectionUI();
+  });
+
+  $("idxZeroBtn").addEventListener("click", () => { state.zeroBased = true; syncStateUI(); sendCurrentTone(); });
+  $("idxOneBtn").addEventListener("click", () => { state.zeroBased = false; syncStateUI(); sendCurrentTone(); });
+
+  $("reverbTypeSelect").addEventListener("change", (e) => { state.reverbType = Number(e.target.value); sendBytes(msg.reverbType(state.reverbType)); });
+  $("reverbSendSlider").addEventListener("input", (e) => { state.reverbSend = Number(e.target.value); $("reverbSendBadge").textContent = String(state.reverbSend); sendBytes(msg.reverbSend(state.reverbSend)); });
+  $("chorusTypeSelect").addEventListener("change", (e) => { state.chorusType = Number(e.target.value); sendBytes(msg.chorusType(state.chorusType)); });
+  $("chorusSendSlider").addEventListener("input", (e) => { state.chorusSend = Number(e.target.value); $("chorusSendBadge").textContent = String(state.chorusSend); sendBytes(msg.chorusSend(state.chorusSend)); });
+  $("brillianceSlider").addEventListener("input", (e) => { state.brilliance = Number(e.target.value); $("brillianceBadge").textContent = `${state.brilliance > 0 ? "+" : ""}${state.brilliance}`; sendBytes(msg.brilliance(state.brilliance)); });
+  $("brillianceResetBtn").addEventListener("click", () => { state.brilliance = 0; syncStateUI(); sendBytes(msg.brilliance(0)); });
+  $("volumeSlider").addEventListener("input", (e) => { state.volume = Number(e.target.value); $("volumeBadge").textContent = String(state.volume); state.rememberedVolume = state.volume; sendBytes(msg.partVolume(state.volume, 0)); });
+
+  // Presets
+  $("presetSelect").addEventListener("change", (e) => {
+    const idx = e.target.value;
+    $("deletePresetBtn").disabled = idx === "";
+    if (idx === "" || !presets[Number(idx)]) return;
+    const p = presets[Number(idx)].state;
+    Object.assign(state, {
+      toneID: p.toneID, reverbType: p.reverbType, reverbSend: p.reverbSend,
+      chorusType: p.chorusType, chorusSend: p.chorusSend, brilliance: p.brilliance,
+      zeroBased: Boolean(p.zeroBased)
+    });
+    syncStateUI();
+    sendCurrentTone();
+    sendBytes(msg.reverbType(state.reverbType));
+    sendBytes(msg.reverbSend(state.reverbSend));
+    sendBytes(msg.chorusType(state.chorusType));
+    sendBytes(msg.chorusSend(state.chorusSend));
+    sendBytes(msg.brilliance(state.brilliance));
+  });
+
+  $("savePresetBtn").addEventListener("click", () => {
+    const name = prompt("Save preset as:");
+    if (!name || !name.trim()) return;
+    const clean = name.trim();
+    const snapshot = {
+      toneID: state.toneID, reverbType: state.reverbType, reverbSend: state.reverbSend,
+      chorusType: state.chorusType, chorusSend: state.chorusSend, brilliance: state.brilliance,
+      zeroBased: state.zeroBased
+    };
+    const existing = presets.findIndex((p) => p.name.toLowerCase() === clean.toLowerCase());
+    if (existing >= 0) presets[existing] = { name: clean, state: snapshot };
+    else presets.push({ name: clean, state: snapshot });
+    persistPresets();
+    renderPresets();
+  });
+
+  $("deletePresetBtn").addEventListener("click", () => {
+    const idx = $("presetSelect").value;
+    if (idx === "") return;
+    presets.splice(Number(idx), 1);
+    persistPresets();
+    $("presetSelect").value = "";
+    renderPresets();
+  });
+
+  // Software Sustain & on-screen pedal pad
+  $("sustainToggle").addEventListener("change", (e) => setSoftwareSustain(e.target.checked));
+  const pedalPad = $("pedalPad");
+  pedalPad.addEventListener("pointerdown", (e) => { e.preventDefault(); pedalPad.setPointerCapture(e.pointerId); setPedal(true); });
+  pedalPad.addEventListener("pointerup", () => setPedal(false));
+  pedalPad.addEventListener("pointercancel", () => setPedal(false));
+
+  // Spacebar / USB foot switch
+  window.addEventListener("keydown", (e) => {
+    if (!state.sustainEnabled || e.code !== "Space" || e.repeat) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    e.preventDefault();
+    setPedal(true);
+  });
+  window.addEventListener("keyup", (e) => {
+    if (!state.sustainEnabled || e.code !== "Space") return;
+    const tag = document.activeElement?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    e.preventDefault();
+    setPedal(false);
+  });
+
+  // Raw SysEx console
+  function sendRaw() {
+    const errEl = $("rawHexError");
+    const parsed = parseSysExHex($("rawHexInput").value);
+    if (!parsed) {
+      errEl.textContent = "Invalid: enter even-length hex bytes framed F0 ... F7.";
+      errEl.classList.remove("hidden");
+      return;
+    }
+    errEl.classList.add("hidden");
+    if (!sendBytes(parsed)) {
+      errEl.textContent = "Send failed — is a MIDI output connected?";
+      errEl.classList.remove("hidden");
+    }
+  }
+  $("sendRawBtn").addEventListener("click", sendRaw);
+  $("rawHexInput").addEventListener("keydown", (e) => { if (e.key === "Enter") sendRaw(); });
+  $("clearLogBtn").addEventListener("click", () => {
+    logs = [];
+    $("consoleWell").innerHTML = "";
+    $("logCountBadge").textContent = "0 msgs";
+  });
+
+  // Try connecting silently on load (succeeds automatically if already permitted)
+  if (navigator.requestMIDIAccess) {
+    connectMIDI();
+  }
+})();
+</script>
+</body>
+</html>
+
